@@ -141,6 +141,18 @@ body.is-landing #landing{display:flex}
 .l-card:hover .go svg{transform:translateX(5px)}
 .l-card.alt .t{color:var(--l-red)}
 .l-foot{padding:0 0 26px;font-size:13px;font-weight:500;color:rgba(244,241,234,.45)}
+.glitter{position:relative;display:inline-block;font-weight:800;color:var(--l-red);
+  background:linear-gradient(100deg,#e04a5f 0%,#e04a5f 30%,#fff6d6 42%,#ffd27a 50%,#fff6d6 58%,#e04a5f 70%,#e04a5f 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:glitterSweep 2.8s linear infinite}
+.glitter::before,.glitter::after{content:"\2726";position:absolute;color:#ffe9a8;-webkit-text-fill-color:#ffe9a8;font-size:.8em;line-height:1;
+  pointer-events:none;opacity:0;animation:glitterTwinkle 2.8s ease-in-out infinite}
+.glitter::before{top:-.55em;left:-.35em}
+.glitter::after{bottom:-.5em;right:-.4em;font-size:.65em;animation-delay:1.1s}
+@keyframes glitterSweep{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes glitterTwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.glitter{animation:none;background:none;-webkit-text-fill-color:var(--l-red)}.glitter::before,.glitter::after{animation:none;opacity:.9}}
+
 @media (max-width:760px){
   .l-hero{grid-template-columns:1fr;justify-items:start}
   .l-cards{grid-template-columns:1fr}
@@ -191,7 +203,7 @@ header.top .swap:hover{border-color:var(--accent)}
       </div>
     </div>
   </main>
-  <div class="l-wrap l-foot">Sant Savta Marg, Byculla, Mumbai - 400 027</div>
+  <div class="l-wrap l-foot">Copyleft&amp;Right &copy; 2026-27 Proudly made by <span class="glitter">Macson Pereira</span>. Made with love for the open source community.</div>
 </div>
 <script>
 (function(){
